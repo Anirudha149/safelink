@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api import routes
+from app.core.database import init_db
 
 app = FastAPI(
     title="SafeLink API",
@@ -19,6 +20,11 @@ app.add_middleware(
 
 # Include API routes
 app.include_router(routes.router)
+
+# Initialize database on startup
+@app.on_event("startup")
+async def startup_event():
+    init_db()
 
 @app.get("/")
 async def root():

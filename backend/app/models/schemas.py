@@ -16,6 +16,12 @@ class RiskLevel(str, Enum):
     CRITICAL = "critical"
 
 
+class ScanType(str, Enum):
+    """Type of scan performed."""
+    URL = "url"
+    MESSAGE = "message"
+
+
 class RiskFactor(BaseModel):
     """A single risk factor found during analysis."""
     name: str = Field(..., description="Name of the risk factor")
@@ -51,6 +57,17 @@ class MessageScanResponse(BaseModel):
     risk_factors: List[RiskFactor] = Field(default_factory=list)
     summary: str
     scanned_at: str
+
+
+class ScanHistoryResponse(BaseModel):
+    """Response model for scan history items."""
+    id: int
+    scan_type: ScanType
+    input_value: str
+    risk_level: RiskLevel
+    risk_score: int
+    summary: Optional[str] = None
+    created_at: str
 
 
 class HealthResponse(BaseModel):
