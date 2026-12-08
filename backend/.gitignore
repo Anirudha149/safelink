@@ -1,0 +1,11 @@
+﻿*.pyc
+__pycache__/
+.env
+*.env
+.pytest_cache/
+htmlcov/
+.coverage
+node_modules/
+dist/
+build/
+*.kitehistory/
