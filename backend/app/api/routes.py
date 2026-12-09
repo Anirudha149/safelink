@@ -14,7 +14,8 @@ from app.services.risk_analyzer import analyze_url, analyze_message
 from app.core.database import get_db
 from app.services.scan_repository import (
     save_scan, get_scan_history, get_scan_by_id,
-    scan_to_url_response, scan_to_message_response
+    scan_to_url_response, scan_to_message_response,
+    export_scan_report
 )
 from app.models.database import ScanTypeEnum, RiskLevelEnum
 
@@ -122,3 +123,26 @@ async def get_history_item(scan_id: int, db: Session = Depends(get_db)):
         summary=scan.summary,
         created_at=scan.created_at.isoformat() + "Z",
     )
+
+
+@router.get("/report/{scan_id}")
+async def get_scan_report(
+    scan_id: int,
+    db: Session = Depends(get_db),
+):
+    """
+    Download a detailed scan report as a text file.
+    Returns a JSON with the report path for file download.
+    """
+    try:
+        output_path = export_scan_report(db, scan_id, f"/tmp/scan_report_{scan_id}.txt")
+        return {
+            "scan_id": scan_id,
+            "report_path": str(output_path),
+            "report_filename": f"safelink_report_{scan_id}.txt",
+            "message": "Report generated successfully. Download the file from the path.",
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Report generation failed: {str(e)}")

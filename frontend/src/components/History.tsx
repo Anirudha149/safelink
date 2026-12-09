@@ -98,6 +98,14 @@ export function History() {
                 {scan.summary && (
                   <p className="text-xs text-gray-500">{scan.summary}</p>
                 )}
+                <div className="mt-2">
+                  <button
+                    onClick={() => window.open(`/api/report/${scan.id}`, '_blank')}
+                    className="text-sm text-blue-600 underline hover:text-blue-800"
+                  >
+                    Export Report
+                  </button>
+                </div>
               </div>
               <span className="text-xs text-gray-400">
                 {formatDate(scan.created_at)}
