@@ -113,13 +113,13 @@ def export_scan_report(
 
     # Format risk factors for report
     factors_text = "\n".join(
-        f"- **{f['name']}** (Severity: {f['severity'].upper()}): {f['description']}"
+        f"- {f['name']} (Severity: {f['severity'].upper()}): {f['description']}"
         for f in risk_factors
     )
     if not factors_text:
         factors_text = "No risk factors detected."
 
-    # Format the report
+    # Format the report using ASCII characters
     report_lines = [
         "=" * 60,
         "Safelink Risk Assessment Report",
@@ -129,24 +129,24 @@ def export_scan_report(
         f"Scan Type: {scan.scan_type.upper()}",
         f"Input: {scan.input_value}",
         "",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "-" * 60,
         "RISK ASSESSMENT",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "-" * 60,
         "",
         f"Risk Level: {level_name}",
         f"Risk Score: {scan.risk_score}/100",
         "",
         f"{level_desc}",
         "",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "-" * 60,
         "RISK FACTORS DETECTED",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "-" * 60,
         "",
         factors_text,
         "",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "-" * 60,
         "ADDITIONAL INFORMATION",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "-" * 60,
         "",
         f"Scanned At: {scan.created_at.isoformat()}",
         "",
@@ -159,6 +159,6 @@ def export_scan_report(
     # Write to file - use forward slashes for Windows compatibility
     output_file = Path(output_path.replace("\\", "/"))
     output_file.parent.mkdir(parents=True, exist_ok=True)
-    output_file.write_text("\n".join(report_lines))
+    output_file.write_text("\n".join(report_lines), encoding="utf-8")
 
     return str(output_path)
