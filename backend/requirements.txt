@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary  # PostgreSQL support (remove for SQLite)
+pydantic-settings
+python-dotenv
