@@ -7,6 +7,7 @@ import type {
   MessageScanRequest,
   MessageScanResponse,
   HealthResponse,
+  ScanHistoryResponse,
 } from '../types/api';
 
 const API_BASE = '/api/v1';
@@ -58,4 +59,12 @@ export async function scanMessage(text: string): Promise<MessageScanResponse> {
     method: 'POST',
     body: JSON.stringify(request),
   });
+}
+
+/**
+ * Get scan history.
+ */
+export async function getHistory(limit?: number): Promise<ScanHistoryResponse[]> {
+  const params = limit ? `?limit=${limit}` : '';
+  return fetchApi<ScanHistoryResponse[]>(`/history${params}`);
 }

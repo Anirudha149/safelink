@@ -1,4 +1,5 @@
 import { ScanForm } from './components/ScanForm';
+import { History } from './components/History';
 import './App.css';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
         {/* Main Content */}
         <main className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
           <ScanForm />
+          <History />
         </main>
 
         {/* Footer */}

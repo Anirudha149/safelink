@@ -7,6 +7,16 @@ import type { URLScanResponse, MessageScanResponse, RiskLevel } from '../types/a
 import { RiskBadge } from './RiskBadge';
 import { RiskFactors } from './RiskFactors';
 
+const getRiskBorder = (level: RiskLevel) => {
+  return {
+    safe: 'border-l-green-500',
+    low: 'border-l-yellow-500',
+    medium: 'border-l-orange-500',
+    high: 'border-l-red-500',
+    critical: 'border-l-red-600',
+  }[level];
+};
+
 type ScanMode = 'url' | 'message';
 type ScanResult = URLScanResponse | MessageScanResponse | null;
 
@@ -43,16 +53,7 @@ export function ScanForm({ onResult }: ScanFormProps) {
     }
   };
 
-  const getRiskColor = (level: RiskLevel) => {
-    switch (level) {
-      case 'safe': return 'text-green-600 bg-green-50 border-green-200';
-      case 'low': return 'text-yellow-600 bg-yellow-50 border-yellow-200';
-      case 'medium': return 'text-orange-600 bg-orange-50 border-orange-200';
-      case 'high': return 'text-red-600 bg-red-50 border-red-200';
-      case 'critical': return 'text-red-800 bg-red-100 border-red-300';
-    }
-  };
-
+  
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Mode Selector */}
@@ -141,7 +142,7 @@ export function ScanForm({ onResult }: ScanFormProps) {
       {/* Results */}
       {result && (
         <div
-          className={`rounded-xl p-6 border ${getRiskColor(result.risk_level)} animate-fade-in`}
+          className={`rounded-xl p-6 border-l-4 ${getRiskBorder(result.risk_level)} bg-gray-50 animate-fade-in`}
         >
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-semibold text-gray-900">Assessment Result</h2>

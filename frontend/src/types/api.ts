@@ -5,6 +5,8 @@
 
 export type RiskLevel = 'safe' | 'low' | 'medium' | 'high' | 'critical';
 
+export type ScanType = 'url' | 'message';
+
 export interface RiskFactor {
   name: string;
   description: string;
@@ -34,6 +36,16 @@ export interface MessageScanResponse {
   risk_factors: RiskFactor[];
   summary: string;
   scanned_at: string;
+}
+
+export interface ScanHistoryResponse {
+  id: number;
+  scan_type: ScanType;
+  input_value: string;
+  risk_level: RiskLevel;
+  risk_score: number;
+  summary?: string;
+  created_at: string;
 }
 
 export interface HealthResponse {
